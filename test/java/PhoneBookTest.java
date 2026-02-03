@@ -16,6 +16,11 @@ public class PhoneBookTest {
         String result = phoneBook.findByNumber("+7999467");
         assertNull(result);
     }
-
+    @Test
+    public void testFindByName() {
+        PhoneBook phoneBook = new PhoneBook();
+        String result = phoneBook.findByName("Ivan");
+        assertNull(result);
+    }
 
 }
