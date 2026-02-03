@@ -22,5 +22,10 @@ public class PhoneBookTest {
         String result = phoneBook.findByName("Ivan");
         assertNull(result);
     }
+    @Test
+    public void testPrintAllNames() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.printAllNames();
 
+    }
 }
