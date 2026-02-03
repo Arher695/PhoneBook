@@ -6,7 +6,11 @@ public class PhoneBook {
 
     }
 
+    private List<String> contacts = new ArrayList<>();
 
+    public static int add(String name, String number) {
+        return 0;
+    }
 
 
 
