@@ -1,26 +1,35 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeMap;
 
 public class PhoneBook {
-    public static void main(String[] args) {
 
-    }
+    static HashMap<String, String> phoneBook = new HashMap<>();
 
-    private List<String> contacts = new ArrayList<>();
 
     public static int add(String name, String number) {
-        return 0;
+        phoneBook.put(name, number);
+        return phoneBook.size();
+
     }
 
     public static String findByNumber(String number) {
-        return null;
+        Optional<String> result = phoneBook.entrySet().stream()
+                .filter(n -> n.getValue().equals(number))
+                .map(Map.Entry::getKey)
+                .findFirst();
+        return result.orElse("");
     }
 
     public static String findByName(String name) {
-        return null;
+        return phoneBook.get(name);
     }
 
     public void printAllNames() {
+        Map<String, String> sortedMap = new TreeMap<>(phoneBook);
+        sortedMap.keySet().forEach(System.out::println);
 
     }
+
 }
