@@ -1,35 +1,40 @@
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.TreeMap;
 
 public class PhoneBook {
+    private static final PhoneBook PHONE_BOOK = new PhoneBook();
+    static final Map<String, String> phoneBook = new TreeMap<>();
 
-    static HashMap<String, String> phoneBook = new HashMap<>();
+    private PhoneBook() {
+    }
 
+    public static PhoneBook getInstance() {
+        return PHONE_BOOK;
+    }
 
     public static int add(String name, String number) {
-        phoneBook.put(name, number);
+        if (!phoneBook.containsKey(name)) {
+            phoneBook.put(name, number);
+        }
         return phoneBook.size();
-
     }
 
     public static String findByNumber(String number) {
-        Optional<String> result = phoneBook.entrySet().stream()
-                .filter(n -> n.getValue().equals(number))
+        return phoneBook.entrySet()
+                .stream()
+                .filter(x -> x.getValue().equals(phoneBook))
                 .map(Map.Entry::getKey)
-                .findFirst();
-        return result.orElse("");
+                .findFirst()
+                .orElse(null);
     }
 
     public static String findByName(String name) {
         return phoneBook.get(name);
     }
 
-    public void printAllNames() {
-        Map<String, String> sortedMap = new TreeMap<>(phoneBook);
-        sortedMap.keySet().forEach(System.out::println);
-
+    public List<String> printAllNames() {
+        return new ArrayList<>(phoneBook.keySet());
     }
-
 }
