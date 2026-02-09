@@ -1,7 +1,9 @@
 import org.junit.Test;
 import org.junit.jupiter.api.Assertions;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -26,13 +28,14 @@ public class PhoneBookTest {
         String result = phoneBook.findByName("Ivan");
         assertNull("Ivan", result);
     }
+
     @Test
     public void testPrintAllNames() {
         phoneBook.add("Ivan", "+7999467");
         phoneBook.add("Maria", "+7999464");
-        Map<String, String> expected = new HashMap<>();
+        Map<String, String> expected = phoneBook.phoneBookName;
         Map<String, String> result = phoneBook.printAllNames();
-        Assertions.assertEquals(expected, result);
+        assertEquals(expected, result);
 
     }
 

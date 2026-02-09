@@ -1,5 +1,4 @@
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -10,7 +9,7 @@ public class PhoneBook {
 
     public int add(String name, String number) {
         String previewPhone = phoneBookName.get(name);
-        if(previewPhone != null && !previewPhone.equals(number)) {
+        if (previewPhone != null && !previewPhone.equals(number)) {
             phoneBookName.remove(previewPhone);
         }
         phoneBookName.put(name, number);
