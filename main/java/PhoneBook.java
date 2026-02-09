@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -24,5 +25,9 @@ public class PhoneBook {
 
     public String findByName(String name) {
         return phoneBookName.get(name);
+    }
+
+    public Map<String, String> printAllNames() {
+        return phoneBookName;
     }
 }
