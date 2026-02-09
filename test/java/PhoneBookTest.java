@@ -18,5 +18,10 @@ public class PhoneBookTest {
         assertNull(result);
     }
 
+    @Test
+    public void testFindByName() {
+        String result = phoneBook.findByName("Ivan");
+        assertNull("Ivan", result);
+    }
 
 }
