@@ -17,4 +17,8 @@ public class PhoneBook {
 
         return phoneBookName.size();
     }
+
+    public String findByNumber(String number) {
+        return phoneBookName.get(number);
+    }
 }

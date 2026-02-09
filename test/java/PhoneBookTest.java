@@ -1,9 +1,4 @@
 import org.junit.Test;
-import org.junit.jupiter.api.Assertions;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -17,9 +12,11 @@ public class PhoneBookTest {
         assertEquals(1, result);
     }
 
-
-
-
+    @Test
+    public void testFindByNumber() {
+        String result = phoneBook.findByNumber("+7999467");
+        assertNull(result);
+    }
 
 
 }
